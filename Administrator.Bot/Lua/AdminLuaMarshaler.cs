@@ -53,9 +53,9 @@ public sealed unsafe class AdminLuaMarshaler : DefaultLuaMarshaler
     {
         var L = thread.State.L;
         
-        if (obj is Snowflake)
+        if (obj is Snowflake s)
         {
-            lua_pushinteger(L, (long) (ulong) (object) obj);
+            lua_pushinteger(L, (long) s.RawValue);
             return;
         }
         

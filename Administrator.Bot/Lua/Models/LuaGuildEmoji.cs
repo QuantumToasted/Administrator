@@ -3,7 +3,8 @@ using Laylua.Marshaling;
 
 namespace Administrator.Bot;
 
-public sealed class LuaGuildEmoji(IGuildEmoji emoji)
+[LuaType]
+public sealed partial class LuaGuildEmoji(IGuildEmoji emoji)
 {
     public Snowflake Id { get; } = emoji.Id;
     

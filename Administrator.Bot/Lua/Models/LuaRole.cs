@@ -1,8 +1,10 @@
 using Disqord;
+using Laylua.Marshaling;
 
 namespace Administrator.Bot;
 
-public sealed class LuaRole(IRole role)
+[LuaType]
+public sealed partial class LuaRole(IRole role)
 {
     public Snowflake Id { get; } = role.Id;
 

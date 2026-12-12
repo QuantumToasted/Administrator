@@ -1,9 +1,11 @@
 using Disqord;
 using Humanizer;
+using Laylua.Marshaling;
 
 namespace Administrator.Bot;
 
-public sealed class LuaGuild(IGuild guild)
+[LuaType]
+public sealed partial class LuaGuild(IGuild guild)
 {
     public Snowflake Id { get; } = guild.Id;
     

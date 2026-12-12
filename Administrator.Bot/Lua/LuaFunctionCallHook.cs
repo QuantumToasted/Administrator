@@ -9,7 +9,7 @@ using static Laylua.Moon.LuaNative;
 
 namespace Administrator.Bot;
 
-public sealed unsafe class LuaFunctionCallHook(ILogger<LuaFunctionCallHook> logger) : LuaHook
+public sealed class LuaFunctionCallHook(ILogger<LuaFunctionCallHook> logger) : LuaHook
 {
     private const int MAX_COMBINED_FUNCTION_CALLS = 25;
     private const int MAX_FUNCTION_CALLS = 5;
