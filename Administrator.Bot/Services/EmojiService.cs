@@ -6,7 +6,6 @@ using Disqord;
 using Disqord.Bot.Hosting;
 using Disqord.Models;
 using Disqord.Rest;
-using Disqord.Rest.Api;
 using Disqord.Serialization.Json;
 using Microsoft.Extensions.Caching.Memory;
 using Microsoft.Extensions.DependencyInjection;
@@ -19,13 +18,11 @@ namespace Administrator.Bot;
 public sealed class EmojiService(HttpClient http, IMemoryCache cache) : DiscordBotService
 {
     private const int MAPPED_EMOJI_SIZE = 1000;
-    private const string REMOTE_DATA_LOCATION = "https://static.emzi0767.com/misc/discordEmojiMap.json";
+    //private const string REMOTE_DATA_LOCATION = "https://static.emzi0767.com/misc/discordEmojiMap.json";
     private const string LOCAL_DATA_LOCATION = "Data/emojiMappings.json";
 
     public static readonly Regex CustomEmojiRegex = new(@"<a?:([a-zA-Z0-9_]+):([0-9]+)>", RegexOptions.Compiled);
     
-    private readonly HashSet<ReactionInstance> _previousReactions = new();
-
     public IReadOnlyDictionary<string, MappedEmoji> Surrogates { get; private set; } = new Dictionary<string, MappedEmoji>();
 
     public IReadOnlyDictionary<string, MappedEmoji> Names { get; private set; } = new Dictionary<string, MappedEmoji>();
@@ -173,6 +170,8 @@ public sealed class EmojiService(HttpClient http, IMemoryCache cache) : DiscordB
     }
 
     private async Task<EmojiMappingData?> FetchRemoteDataAsync(CancellationToken cancellationToken)
+        => null;
+    /*
     {
         HttpResponseMessage? response = null;
         string json;
@@ -205,6 +204,7 @@ public sealed class EmojiService(HttpClient http, IMemoryCache cache) : DiscordB
 
         return null;
     }
+    */
 
     private async Task<EmojiMappingData?> FetchLocalDataAsync(CancellationToken cancellationToken, bool firstLoad = false)
     {
