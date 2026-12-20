@@ -28,6 +28,8 @@ public sealed partial class LuaEmbed : IEmbed
     
     public LuaEmbedField[]? Fields { get; set; }
 
+    IReadOnlyList<IComponent> IEmbed.Components => [];
+    EmbedFlags IEmbed.Flags => EmbedFlags.None;
     string IEmbed.Type => "rich";
     DateTimeOffset? IEmbed.Timestamp => Timestamp is { } seconds ? DateTimeOffset.FromUnixTimeSeconds(seconds) : null;
     Color? IEmbed.Color => Disqord.Color.TryParse(Color, out var color) ? color : null;

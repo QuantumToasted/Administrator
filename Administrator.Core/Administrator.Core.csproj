@@ -8,7 +8,7 @@
     </PropertyGroup>
 
     <ItemGroup>
-      <PackageReference Include="Disqord.Core" Version="1.0.0-alpha5.115" />
+      <PackageReference Include="Disqord.Core" Version="1.0.0-alpha5.119" />
       <PackageReference Include="Microsoft.Extensions.Configuration.Abstractions" Version="10.0.12" />
       <PackageReference Include="Microsoft.Extensions.Options.ConfigurationExtensions" Version="10.0.12" />
       <PackageReference Include="Microsoft.Extensions.Options.DataAnnotations" Version="10.0.12" />
